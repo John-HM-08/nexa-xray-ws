@@ -18,7 +18,8 @@ fi
 # with no 101 response, while packet-up is ordinary HTTP POST/GET.
 cat > /tmp/xray.json <<EOF
 {
-  "log": { "loglevel": "warning" },
+  "log": { "loglevel": "warning" },  
+  "dns": { "servers": [ "8.8.8.8", "1.1.1.1" ], "queryStrategy": "UseIPv4" },
   "inbounds": [
     {
       "listen": "127.0.0.1",
@@ -28,14 +29,15 @@ cat > /tmp/xray.json <<EOF
         "clients": [ { "id": "${UUID}" } ],
         "decryption": "none"
       },
+      "sniffing": { "enabled": true, "destOverride": [ "http", "tls", "quic" ] }, 
       "streamSettings": {
         "network": "xhttp",
-        "xhttpSettings": { "path": "${WS_PATH}", "mode": "stream-up" }
+        "xhttpSettings": { "path": "${WS_PATH}", "mode": "stream-up", "extra": { "noGRPCHeader": true, "noSSEHeader": true, "xmux": { "maxConcurrency": "16-32", "hMaxRequestTimes": "600-900", "hMaxReusableSecs": "1800-3000", "hKeepAlivePeriod": 0 } } }
       }
     }
   ],
   "outbounds": [
-    { "protocol": "freedom", "tag": "direct" },
+    { "protocol": "freedom", "tag": "direct", "settings": { "domainStrategy": "UseIPv4" } },
     { "protocol": "blackhole", "tag": "block" }
   ]
 }
