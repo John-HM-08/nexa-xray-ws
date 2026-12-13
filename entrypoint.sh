@@ -32,7 +32,7 @@ cat > /tmp/xray.json <<EOF
       "sniffing": { "enabled": true, "destOverride": [ "http", "tls", "quic" ] }, 
       "streamSettings": {
         "network": "xhttp",
-        "xhttpSettings": { "path": "${WS_PATH}", "mode": "stream-up", "extra": { "noGRPCHeader": true, "noSSEHeader": true, "xmux": { "maxConcurrency": "16-32", "hMaxRequestTimes": "600-900", "hMaxReusableSecs": "1800-3000", "hKeepAlivePeriod": 0 } } }
+        "xhttpSettings": { "path": "${WS_PATH}", "mode": "packet-up", "extra": { "noGRPCHeader": true, "noSSEHeader": true, "xmux": { "maxConcurrency": "16-32", "hMaxRequestTimes": "600-900", "hMaxReusableSecs": "1800-3000", "hKeepAlivePeriod": 0 } } }
       }
     }
   ],
